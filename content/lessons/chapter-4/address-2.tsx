@@ -63,8 +63,9 @@ function hashCompressed(compressedPublicKey) {
       if (!/^[0-9a-fA-F]{40}$/.test(answer)) {
         return [false, t('validation.hash_20_bytes_hex')]
       }
+      const normalizedAnswer = answer.toLowerCase()
       if (
-        answer !==
+        normalizedAnswer !==
           crypto
             .createHash('ripemd160')
             .update(
@@ -74,7 +75,7 @@ function hashCompressed(compressedPublicKey) {
                 .digest()
             )
             .digest('hex') ||
-        answer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
+        normalizedAnswer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
       ) {
         return [
           false,
@@ -109,8 +110,9 @@ def hash_compressed(compressed_public_key):
       if (!/^[0-9a-fA-F]{40}$/.test(answer)) {
         return [false, t('validation.hash_20_bytes_hex')]
       }
+      const normalizedAnswer = answer.toLowerCase()
       if (
-        answer !==
+        normalizedAnswer !==
           crypto
             .createHash('ripemd160')
             .update(
@@ -120,7 +122,7 @@ def hash_compressed(compressed_public_key):
                 .digest()
             )
             .digest('hex') ||
-        answer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
+        normalizedAnswer === 'b472a266d0bd89c13706a4132ccfb16f7c3b9fcb'
       ) {
         return [
           false,
